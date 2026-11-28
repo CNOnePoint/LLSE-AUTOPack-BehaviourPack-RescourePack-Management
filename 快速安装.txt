@@ -1,0 +1,50 @@
+AutoPack-LLSE 快速安装（v1.1.1）
+
+一、准备
+1. 服务器：Bedrock Dedicated Server + LeviLamina + legacy-script-engine-quickjs。
+2. 先备份世界文件夹（plugins 会改写 world_behavior_packs.json / world_resource_packs.json）。
+
+二、安装
+1. 把本仓库的 AutoPack 文件夹复制到服务器 plugins/ 下：
+     服务器/plugins/AutoPack/main.js
+     服务器/plugins/AutoPack/manifest.json
+2. 重启服务器。
+3. 首次启动会自动生成：
+     plugins/AutoPack/config.json
+     plugins/AutoPack/packs.json
+4. 进服输入 /mypack（控制台输入 mypack）。
+
+三、菜单
+- 主菜单：行为包 / 资源包 / 扫描与导入 / 查看状态报告 / 关闭。
+- 行为包、资源包各自有二级菜单：包列表 / 批量管理（开关）/ 返回主菜单 / 关闭。
+- 运行中切换包会显示「需要重启」，重启服务器后生效。
+
+四、导入包
+1. 在服务器根目录建 mypack/。
+2. 放入 .mcaddon / .mcpack 文件。
+3. 启动服务器，或进服点「扫描与导入」，或控制台执行 mypack import。
+4. 默认导入到 development_behavior_packs / development_resource_packs，
+   原压缩包重命名为 xxx.imported；可在 config.json 改 IMPORT_DONE=delete。
+
+五、常用配置
+- COMMAND=mypack                 指令名
+- ACCESS_MODE=all                all / whitelist / op
+- WHITELIST=[]                   白名单（玩家名或 XUID）
+- IMPORT_DIR=mypack              导入目录
+- IMPORT_DONE=rename             rename / delete
+- SELF_TEST_ON_START=false       启动自检开关
+
+六、测试（无需开服）
+   在仓库根目录执行：
+     npm test
+   或在服务器目录执行：
+     node --check plugins/AutoPack/main.js
+
+七、卸载
+1. 停服。
+2. 删除 plugins/AutoPack。
+3. 如不再需要，手动清理世界的 world_behavior_packs.json / world_resource_packs.json
+   （建议先备份）。
+
+项目地址：以实际发布的 GitHub 仓库为准
+许可证：MIT

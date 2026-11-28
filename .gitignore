@@ -1,0 +1,9 @@
+node_modules/
+test/.tmp/
+test/.tmp*/
+AutoPack/config.json
+AutoPack/packs.json
+AutoPack/last_report.txt
+*.log
+.DS_Store
+Thumbs.db

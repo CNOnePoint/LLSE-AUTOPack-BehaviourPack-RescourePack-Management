@@ -1,0 +1,22 @@
+name: syntax-and-tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax check
+        run: node --check AutoPack/main.js
+      - name: Menu / batch / scan form tests
+        run: node test/test_menu2.js
+      - name: ZIP reader tests (store + deflate)
+        run: node test/test_zip.js
+      - name: Import pipeline tests
+        run: node test/test_import.js

@@ -1,0 +1,31 @@
+{
+    "COMMAND": "mypack",
+    "SERVER_ROOT": ".",
+    "WORLD_NAME": "",
+    "LOG_FILE": "./logs/latest.log",
+    "SCAN_WORLD_DIRS": true,
+    "SCAN_SERVER_DIRS": true,
+    "SCAN_DEVELOPMENT_DIRS": true,
+    "EXCLUDE_PREFIXES": [
+        "vanilla",
+        "chemistry",
+        "editor",
+        "experimental_",
+        "server_editor_library",
+        "education",
+        "persona"
+    ],
+    "ACCESS_MODE": "all",
+    "WHITELIST": [],
+    "AUTO_APPLY": true,
+    "SELF_TEST_ON_START": false,
+    "SELF_TEST_FUNCTION": "",
+    "IMPORT_ENABLED": true,
+    "IMPORT_DIR": "mypack",
+    "IMPORT_DONE": "rename",
+    "IMPORT_RENAME_SUFFIX": ".imported",
+    "IMPORT_TARGET": "development",
+    "ANALYZE_RETRY_TIMES": 20,
+    "ANALYZE_RETRY_MS": 3000,
+    "DEBUG": false
+}

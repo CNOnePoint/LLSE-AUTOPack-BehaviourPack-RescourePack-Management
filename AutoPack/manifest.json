@@ -1,0 +1,13 @@
+﻿{
+  "entry": "main.js",
+  "name": "AutoPack",
+  "type": "lse-quickjs",
+  "author": "dsh_work",
+  "description": "自动扫描并加载世界/开发/服务器目录下的行为包与资源包：按 UUID 单选版本、写入世界包配置、解析启动日志报告加载状态，并提供 /mypack 菜单与控制台子命令",
+  "version": "1.1.1",
+  "dependencies": [
+    {
+      "name": "legacy-script-engine-quickjs"
+    }
+  ]
+}

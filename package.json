@@ -1,0 +1,11 @@
+{
+  "name": "autopack-llse",
+  "version": "1.1.1",
+  "private": true,
+  "description": "In-game behavior/resource pack manager for LeviLamina + Legacy Script Engine (QuickJS)",
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check AutoPack/main.js",
+    "test": "npm run check && node test/test_menu2.js && node test/test_zip.js && node test/test_import.js"
+  }
+}
