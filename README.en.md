@@ -6,7 +6,7 @@ Scan, select, toggle and import packs in-game. AutoPack maintains `world_behavio
 
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-LeviLamina%20%7C%20LLSE-blue.svg)]()
-[![Version](https://img.shields.io/badge/version-1.1.1-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.2-orange.svg)](CHANGELOG.md)
 
 ## Background
 
@@ -18,7 +18,7 @@ The motivation is simple: some players on my server can't edit world files — s
 - **One version per UUID**: newest version is selected on first discovery; a manual choice pins that version.
 - **World JSON management**: writes only the selected versions, keeps foreign entries, creates `.autopack.bak` before changes, skips identical writes.
 - **Log verification**: parses `Pack Stack` after startup and reports loaded / failed / missing / restart-required / disabled / written.
-- **In-game menus**: separate behavior/resource pack menus; list, detail, version radio, per-pack toggle, batch switch form, conflict confirmation.
+- **In-game menus**: batch-manage every pack straight from the main menu; separate behavior/resource pack menus with list, detail, version radio, per-pack toggle, batch switch form and conflict confirmation.
 - **mypack import**: drop `.mcaddon` / `.mcpack` into `mypack/`; they are extracted to `development_*` on startup or on demand, then the source can be deleted or renamed.
 - **Access modes**: `all` / `whitelist` / `op`; console is always allowed.
 - **Console subcommands**: `status`, `list`, `toggle`, `rescan`, `apply`, `import`, `test`, `reload`.
@@ -44,7 +44,7 @@ The motivation is simple: some players on my server can't edit world files — s
 ## Quick start
 
 1. Open `/mypack` in game.
-2. Choose **Behavior packs** or **Resource packs**.
+2. Choose **Behavior packs** or **Resource packs**; to manage everything at once, choose **Batch manage (all packs)**.
 3. Open **Pack list** to view name, version, path and status. Open a pack to switch its version or disable it.
 4. Use **Batch manage** in the type menu to toggle many packs at once.
 5. To import, put `.mcaddon` / `.mcpack` files into `mypack/`, then use **Scan & import**.
@@ -60,6 +60,7 @@ The motivation is simple: some players on my server can't edit world files — s
 ├── Resource packs (enabled count)
 │   ├── Pack list
 │   └── Batch manage
+├── Batch manage (all packs) → labels use [BP]/[RP]
 ├── Scan & import (pending files in mypack)
 ├── Status report
 └── Close
@@ -156,7 +157,7 @@ The repository ships tests that do not need a running server:
 npm test
 ```
 
-- `test/test_menu2.js` — loads `main.js` in a VM, stubs forms/players, walks the menus, batch conflict flow and scan/import result form, and asserts no `§7`/`§8`.
+- `test/test_menu2.js` — loads `main.js` in a VM, stubs forms/players, walks the 6-button main menu, the all-pack batch form (`[BP]`/`[RP]` labels), the type menus, batch conflict flow and scan/import result form, and asserts no `§7`/`§8`.
 - `test/test_zip.js` — reads store- and deflate-compressed `.mcpack` fixtures through `zZipRead`.
 - `test/test_import.js` — imports an `.mcpack` and an `.mcaddon` (BP+RP) into a temp root with fake `File`/`data`, checks bytes, source rename and idempotency.
 

@@ -6,7 +6,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-LeviLamina%20%7C%20LLSE-blue.svg)]()
-[![Version](https://img.shields.io/badge/version-1.1.1-orange.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.1.2-orange.svg)](CHANGELOG.md)
 [![LLSE](https://img.shields.io/badge/LLSE-0.13.2-lightgrey.svg)]()
 
 ## 背景
@@ -21,7 +21,7 @@
 - **同 UUID 单选**：一个 UUID 同时最多启用一个版本；首次发现默认选最高版本，之后手动选择不再自动跟随（可在状态里查看）。
 - **自动写世界配置**：只写选中版本，保留未托管条目，变更前生成 `.autopack.bak` 备份，内容相同不重复写。
 - **日志核对**：启动后解析 `Pack Stack`，逐包报告「加载成功 / 加载失败 / 缺失 / 需要重启 / 未启用 / 已写入」。
-- **游戏内菜单**：行为包、资源包各自二级菜单；包列表、详情、版本单选、单包开关、批量管理；同 UUID 多版本冲突二次确认。
+- **游戏内菜单**：主菜单可直接批量管理全部包；行为包、资源包各自二级菜单；包列表、详情、版本单选、单包开关、批量管理；同 UUID 多版本冲突二次确认。
 - **mypack 导入**：把 `.mcaddon` / `.mcpack` 放进服务器根 `mypack/`，启动或点「扫描与导入」时自动解压到 `development_*`，支持导入后删除或重命名。
 - **权限模式**：`all` / `whitelist` / `op`，控制菜单与指令；控制台始终可用。
 - **控制台子命令**：`status` / `list` / `toggle` / `rescan` / `apply` / `import` / `test` / `reload`。
@@ -51,7 +51,7 @@
 ## 快速开始
 
 1. 进服输入 `/mypack`。
-2. 主菜单选「行为包」或「资源包」。
+2. 主菜单选「行为包」或「资源包」；想一次管理所有包，直接选「批量管理（全部包）」。
 3. 二级菜单选「包列表」查看包名、版本、路径、状态；点某个包进入详情，用版本按钮切换，或「关闭此包（不加载）」。
 4. 需要批量开关时，在二级菜单选「批量管理（开关）」，勾选后提交。
 5. 需要导入时，把 `.mcaddon` / `.mcpack` 放进服务器根目录的 `mypack/`，主菜单点「扫描与导入」。
@@ -67,6 +67,7 @@
 ├── 资源包（启用数）
 │   ├── 包列表
 │   └── 批量管理（开关）
+├── 批量管理（全部包） → 全部包开关（标签以 [BP]/[RP] 区分）
 ├── 扫描与导入（mypack 待导入数）
 ├── 查看状态报告
 └── 关闭
@@ -74,7 +75,7 @@
 
 - 列表每页 7 个，按钮显示状态图标、名称、版本、状态和目录，如 `（\development_behavior_packs\AutoPackTest）`。
 - 详情页显示类型、UUID、状态说明、当前选择、版本列表（● 当前 / ○ 可选）。
-- 批量管理只显示当前类型的包版本；同 UUID 同时打开多个版本会先弹冲突页，选择「继续保存」后冲突 UUID 的所有版本关闭，其余包按开关保存。
+- 二级菜单的批量管理只显示当前类型的包版本；主菜单「批量管理（全部包）」显示全部包，开关标签以 `[BP]` / `[RP]` 区分；同 UUID 同时打开多个版本会先弹冲突页，选择「继续保存」后冲突 UUID 的所有版本关闭，其余包按开关保存。
 - 菜单不使用灰色（`§7`/`§8`）文字。
 
 ## 指令
@@ -185,7 +186,7 @@ npm test
 
 包含：
 
-- `test/test_menu2.js`：vm 加载 `main.js`，stub 表单/玩家，验证主菜单 5 按钮、二级菜单、列表/详情路径、批量开关、冲突处理、扫描导入结果页，并检查表单无 `§7`/`§8`。
+- `test/test_menu2.js`：vm 加载 `main.js`，stub 表单/玩家，验证主菜单 6 按钮、全部包批量管理（`[BP]`/`[RP]` 标签）、二级菜单、列表/详情路径、批量开关、冲突处理、扫描导入结果页，并检查表单无 `§7`/`§8`。
 - `test/test_zip.js`：直接调用 `zZipRead`，读取 store 与 deflate 两种真实 `.mcpack`。
 - `test/test_import.js`：假 `File`/`data` + 临时目录，导入 `.mcpack` 与含 BP+RP 的 `.mcaddon`，校验输出文件、二进制一致性、原包重命名、二次运行不重复导入。
 

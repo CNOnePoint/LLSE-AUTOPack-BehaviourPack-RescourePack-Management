@@ -51,22 +51,26 @@ sandbox.WORLD = { name: 'Bedrock level', dir: 'worlds/Bedrock level', valid: tru
 sandbox.ANALYSIS = { done: true, at: 'now', stack: [], unknown: [] };
 sandbox.APPLY = { wroteThisStartup: false, changed: [] };
 
-function rec(uuid, name, selected, vers) {
+function rec(uuid, name, selected, vers, type) {
+    type = type || 'behavior';
+    const base = type === 'resource' ? 'development_resource_packs/' : 'development_behavior_packs/';
     const versions = {};
     for (const v of vers) {
-        versions[v] = { version: v.split('.').map(Number), path: 'development_behavior_packs/' + name + (v === '2.0.0' ? '_v200' : ''), source: 'development', priority: 1, lastSeen: '', missing: false };
+        versions[v] = { version: v.split('.').map(Number), path: base + name + (v === '2.0.0' ? '_v200' : ''), source: 'development', priority: 1, lastSeen: '', missing: false };
     }
     return {
-        uuid, name, type: 'behavior', selected, auto: false, everSelected: true,
+        uuid, name, type, selected, auto: false, everSelected: true,
         versions, status: 'loaded', statusDetail: '日志路径：' + Object.values(versions)[0].path,
         statusAt: 'now', pendingRestart: false, loadedVersion: selected, loadedPath: Object.values(versions)[0].path
     };
 }
 const A = '11111111-1111-1111-1111-111111111111';
 const B = '22222222-2222-2222-2222-222222222222';
+const R = '33333333-3333-3333-3333-333333333333';
 sandbox.STATE = { version: 2, world: 'Bedrock level', uuids: {} };
 sandbox.STATE.uuids[A] = rec(A, 'PackA', '2.0.0', ['2.0.0', '1.0.0']);
 sandbox.STATE.uuids[B] = rec(B, 'PackB', '1.0.0', ['1.0.0']);
+sandbox.STATE.uuids[R] = rec(R, 'PackR', '1.0.0', ['1.0.0'], 'resource');
 
 const player = {
     name: 'Tester', xuid: '12345',
@@ -93,13 +97,26 @@ try {
     sandbox.dispatch(player, ['menu']);
     const main = lastForm('MAIN');
     grayIn(main, 'MAIN');
-    assert(main.fm.buttons.length === 5, 'main should have 5 buttons');
+    assert(main.fm.buttons.length === 6, 'main should have 6 buttons');
     assert(main.fm.buttons[0].includes('行为包'), 'bp button missing');
     assert(main.fm.buttons[1].includes('资源包'), 'rp button missing');
-    assert(main.fm.buttons[2].includes('扫描与导入'), 'scan/import button missing');
+    assert(main.fm.buttons[2].includes('批量管理'), 'batch-all button missing');
+    assert(main.fm.buttons[3].includes('扫描与导入'), 'scan/import button missing');
+    assert(main.fm.buttons[4].includes('状态报告'), 'report button missing');
     assert(main.fm.content.includes('导入目录'), 'import dir hint missing');
 
-    main.cb(player, 0);
+    /* batch management for all packs, labelled [BP]/[RP] */
+    main.cb(player, 2);
+    const batchAll = lastForm('BATCH_ALL');
+    grayIn(batchAll, 'BATCH_ALL');
+    assert(batchAll.fm.switches.length === 4, 'all-pack batch should have 4 switches');
+    assert(batchAll.fm.switches.some(s => s.label.startsWith('[BP]') && s.label.includes('PackA')), 'missing [BP] label');
+    assert(batchAll.fm.switches.some(s => s.label.startsWith('[RP]') && s.label.includes('PackR')), 'missing [RP] label');
+    assert(batchAll.fm.switches.some(s => s.label.includes('\\development_resource_packs\\PackR')), 'RP path missing in switch label');
+
+    sandbox.dispatch(player, ['menu']);
+    const mainType = lastForm('MAIN_TYPE');
+    mainType.cb(player, 0);
     const typeMenu = lastForm('TYPE');
     grayIn(typeMenu, 'TYPE');
     assert(typeMenu.fm.buttons.length === 4, 'type menu should have 4 buttons');
@@ -150,10 +167,12 @@ try {
     const result2 = lastForm('RESULT2');
     assert(sandbox.STATE.uuids[B].selected === null, 'B should be off');
 
-    /* scan & import form */
+    /* scan & import form through main-menu id 3 */
     sandbox.runImport = () => ({ archives: 1, packs: [{ name: 'PackC', version: '1.0.0', path: 'development_behavior_packs/PackC' }], skipped: [], errors: [] });
     sandbox.doRescan = () => [1];
-    sandbox.scanImportForm(player);
+    sandbox.dispatch(player, ['menu']);
+    const mainScan = lastForm('MAIN_SCAN');
+    mainScan.cb(player, 3);
     const scan = lastForm('SCAN');
     grayIn(scan, 'SCAN');
     assert(scan.fm.buttons.length === 3, 'scan form should have 3 buttons');

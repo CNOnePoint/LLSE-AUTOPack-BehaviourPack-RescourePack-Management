@@ -22,7 +22,7 @@
  * ========================================================================== */
 
 var PLUGIN_TITLE = "自动包管理";
-var PLUGIN_VERSION = "1.1.1";
+var PLUGIN_VERSION = "1.1.2";
 var PLUGIN_DIR = "./plugins/AutoPack/";
 var CONFIG_PATH = PLUGIN_DIR + "config.json";
 var STATE_PATH = PLUGIN_DIR + "packs.json";
@@ -1796,10 +1796,11 @@ function showMain(player) {
         "§f资源包：§a" + rp.enabled + "§f/§e" + rp.groups + " §f启用（§e" + rp.versions + "§f 个版本）\n" +
         "§f状态核对：§e" + (ANALYSIS.done ? ANALYSIS.at : "尚未核对（启动后自动核对）") + "\n" +
         "§f导入目录：§e" + importDirRel() + " §f(§e" + pending + "§f 个待导入)\n\n" +
-        "§f进入行为包/资源包可管理版本与批量开关；「扫描与导入」会解压 mypack 并重新扫描世界配置。"
+        "§f进入行为包/资源包可管理版本与批量开关；「批量管理」直接管理全部包（开关标签以 [BP]/[RP] 区分）；「扫描与导入」会解压 mypack 并重新扫描世界配置。"
     );
     fm.addButton("§e行为包 §f(" + bp.enabled + "/" + bp.groups + ")");
     fm.addButton("§e资源包 §f(" + rp.enabled + "/" + rp.groups + ")");
+    fm.addButton("§e批量管理（全部包） §f[BP]/[RP]");
     fm.addButton("§e扫描与导入 §f(mypack " + pending + ")");
     fm.addButton("§e查看状态报告");
     fm.addButton("§c关闭");
@@ -1807,8 +1808,9 @@ function showMain(player) {
         if (id === null || id === undefined) return;
         if (id === 0) showTypeMenu(pl, TYPE_BP);
         else if (id === 1) showTypeMenu(pl, TYPE_RP);
-        else if (id === 2) scanImportForm(pl);
-        else if (id === 3) showReport(pl);
+        else if (id === 2) showBatch(pl, "");
+        else if (id === 3) scanImportForm(pl);
+        else if (id === 4) showReport(pl);
     });
 }
 
